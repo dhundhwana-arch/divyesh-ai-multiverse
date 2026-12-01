@@ -1,4 +1,4 @@
-"""Verify that core repository files, roadmap domains, and AI-001/AI-002 structures exist."""
+"""Verify that core repository files, roadmap domains, and AI-001..AI-003 structures exist."""
 
 from __future__ import annotations
 
@@ -6,20 +6,7 @@ import unittest
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-AI_001_ROOT = (
-    REPO_ROOT
-    / "domains"
-    / "01-artificial-intelligence"
-    / "fundamentals"
-    / "01-artificial-intelligence-fundamentals"
-)
-AI_002_ROOT = (
-    REPO_ROOT
-    / "domains"
-    / "01-artificial-intelligence"
-    / "fundamentals"
-    / "02-symbolic-ai"
-)
+FUNDAMENTALS = REPO_ROOT / "domains" / "01-artificial-intelligence" / "fundamentals"
 
 
 class TestRepositoryIntegrity(unittest.TestCase):
@@ -36,9 +23,11 @@ class TestRepositoryIntegrity(unittest.TestCase):
             "pyproject.toml",
             "requirements/ai-fundamentals.txt",
             "requirements/symbolic-ai.txt",
+            "requirements/knowledge-representation.txt",
             "scripts/run_all_tests.py",
             "scripts/run_ai_001_lab.py",
             "scripts/run_ai_002_lab.py",
+            "scripts/run_ai_003_lab.py",
         ]
         for rel in required:
             with self.subTest(file=rel):
@@ -74,9 +63,14 @@ class TestRepositoryIntegrity(unittest.TestCase):
             with self.subTest(domain=domain):
                 self.assertIn(domain, roadmap)
 
-    def test_ai_001_and_ai_002_structures_exist(self) -> None:
+    def test_implemented_topic_structures_exist(self) -> None:
         subdirs = ["theory", "code", "projects", "experiments", "tests", "resources"]
-        for topic_name, topic_root in (("AI-001", AI_001_ROOT), ("AI-002", AI_002_ROOT)):
+        topics = (
+            ("AI-001", FUNDAMENTALS / "01-artificial-intelligence-fundamentals"),
+            ("AI-002", FUNDAMENTALS / "02-symbolic-ai"),
+            ("AI-003", FUNDAMENTALS / "03-knowledge-representation"),
+        )
+        for topic_name, topic_root in topics:
             for sub in subdirs:
                 with self.subTest(topic=topic_name, subdir=sub):
                     self.assertTrue((topic_root / sub).is_dir())

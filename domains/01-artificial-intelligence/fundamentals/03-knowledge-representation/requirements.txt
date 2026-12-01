@@ -1,0 +1,5 @@
+# Topic AI-003: Knowledge Representation
+# Zero external runtime dependencies — uses Python 3.11+ standard library only.
+# Offline-compatible and suitable for Android Termux.
+# Optional test runner (unittest works without installing pytest):
+# pytest>=8.0.0

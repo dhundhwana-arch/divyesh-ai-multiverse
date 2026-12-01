@@ -10,4 +10,5 @@ This domain covers foundational through advanced Artificial Intelligence enginee
 |---|---|---|---|
 | **AI-001** | Artificial Intelligence Fundamentals | `fundamentals/01-artificial-intelligence-fundamentals/` | IMPLEMENTED & TESTED |
 | **AI-002** | Symbolic AI | `fundamentals/02-symbolic-ai/` | IMPLEMENTED & TESTED |
-| **AI-003** | Knowledge Representation | *(Planned)* | Not started |
+| **AI-003** | Knowledge Representation | `fundamentals/03-knowledge-representation/` | IMPLEMENTED & TESTED |
+| **AI-004** | *(Pending master roadmap topic name)* | *(Planned)* | Not started |

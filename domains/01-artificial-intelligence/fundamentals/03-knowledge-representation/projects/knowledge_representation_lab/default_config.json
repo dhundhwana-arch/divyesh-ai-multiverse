@@ -1,0 +1,201 @@
+{
+  "name": "AI Research Computing & Agent Systems Knowledge Base",
+  "concepts": [
+    {
+      "name": "Entity",
+      "parents": [],
+      "default_attributes": {
+        "domain": "computing_research"
+      },
+      "description": "Root concept for all modeled entities."
+    },
+    {
+      "name": "ComputeNode",
+      "parents": [
+        "Entity"
+      ],
+      "default_attributes": {
+        "requires_power": true,
+        "offline_capable": true
+      },
+      "description": "Hardware or virtualized execution environment."
+    },
+    {
+      "name": "EdgeDevice",
+      "parents": [
+        "ComputeNode"
+      ],
+      "default_attributes": {
+        "portable": true,
+        "gpu_required": false
+      },
+      "description": "Low-power portable compute node such as an Android Termux device."
+    },
+    {
+      "name": "CloudCluster",
+      "parents": [
+        "ComputeNode"
+      ],
+      "default_attributes": {
+        "portable": false,
+        "offline_capable": false,
+        "gpu_required": true
+      },
+      "description": "Remote multi-node server infrastructure."
+    },
+    {
+      "name": "IntelligentSystem",
+      "parents": [
+        "Entity"
+      ],
+      "default_attributes": {
+        "explainable": false,
+        "deterministic": false
+      },
+      "description": "Any AI software or embodied system."
+    },
+    {
+      "name": "SymbolicSystem",
+      "parents": [
+        "IntelligentSystem"
+      ],
+      "default_attributes": {
+        "explainable": true,
+        "deterministic": true
+      },
+      "description": "Rule-based or logic-based AI system."
+    },
+    {
+      "name": "KnowledgeBaseSystem",
+      "parents": [
+        "SymbolicSystem"
+      ],
+      "default_attributes": {
+        "supports_inheritance": true
+      },
+      "description": "Structured ontology, frame, and knowledge-graph reasoning system."
+    }
+  ],
+  "relations": [
+    {
+      "name": "runs_on",
+      "domain_concept": "IntelligentSystem",
+      "range_concept": "ComputeNode",
+      "symmetric": false,
+      "description": "Execution host relationship."
+    },
+    {
+      "name": "depends_on",
+      "domain_concept": "Entity",
+      "range_concept": "Entity",
+      "symmetric": false,
+      "description": "Directed functional dependency."
+    },
+    {
+      "name": "connected_to",
+      "domain_concept": "ComputeNode",
+      "range_concept": "ComputeNode",
+      "symmetric": true,
+      "description": "Symmetric network connectivity between compute nodes."
+    }
+  ],
+  "entities": [
+    {
+      "entity_id": "termux_tablet",
+      "concept": "EdgeDevice",
+      "own_attributes": {
+        "os": "Android_Termux",
+        "ram_gb": 8
+      },
+      "description": "Local Android Termux research tablet."
+    },
+    {
+      "entity_id": "lab_gateway",
+      "concept": "ComputeNode",
+      "own_attributes": {
+        "role": "local_router"
+      },
+      "description": "Local network gateway node."
+    },
+    {
+      "entity_id": "gpu_cluster_01",
+      "concept": "CloudCluster",
+      "own_attributes": {
+        "region": "ap-south"
+      },
+      "description": "Remote cloud GPU cluster."
+    },
+    {
+      "entity_id": "kr_explorer",
+      "concept": "KnowledgeBaseSystem",
+      "own_attributes": {
+        "topic_id": "AI-003"
+      },
+      "description": "AI-003 Knowledge Representation Lab."
+    },
+    {
+      "entity_id": "symbolic_advisor",
+      "concept": "SymbolicSystem",
+      "own_attributes": {
+        "topic_id": "AI-002",
+        "deterministic": true
+      },
+      "description": "AI-002 Symbolic AI expert system."
+    }
+  ],
+  "triples": [
+    {
+      "subject": "kr_explorer",
+      "relation": "runs_on",
+      "obj": "termux_tablet"
+    },
+    {
+      "subject": "kr_explorer",
+      "relation": "depends_on",
+      "obj": "symbolic_advisor"
+    },
+    {
+      "subject": "symbolic_advisor",
+      "relation": "runs_on",
+      "obj": "termux_tablet"
+    },
+    {
+      "subject": "termux_tablet",
+      "relation": "connected_to",
+      "obj": "lab_gateway"
+    },
+    {
+      "subject": "lab_gateway",
+      "relation": "connected_to",
+      "obj": "gpu_cluster_01"
+    }
+  ],
+  "predicates": [
+    {
+      "predicate": "SupportsOffline",
+      "args": [
+        "termux_tablet"
+      ]
+    },
+    {
+      "predicate": "SupportsOffline",
+      "args": [
+        "lab_gateway"
+      ]
+    },
+    {
+      "predicate": "RunsOn",
+      "args": [
+        "kr_explorer",
+        "termux_tablet"
+      ]
+    },
+    {
+      "predicate": "RunsOn",
+      "args": [
+        "symbolic_advisor",
+        "termux_tablet"
+      ]
+    }
+  ]
+}

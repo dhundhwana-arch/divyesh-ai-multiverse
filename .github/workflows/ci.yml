@@ -1,4 +1,4 @@
-name: CI — AI-001 & AI-002 Verification
+name: CI — AI-001, AI-002 & AI-003 Verification
 
 on:
   push:
@@ -22,16 +22,17 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Run full isolated test suite (Integrity + AI-001 + AI-002)
+      - name: Run full isolated test suite (Integrity + AI-001 + AI-002 + AI-003)
         run: python3 scripts/run_all_tests.py
 
-      - name: Run AI-001 Lab smoke test
-        run: python3 scripts/run_ai_001_lab.py --demo all
-
-      - name: Run AI-002 Lab smoke test
-        run: python3 scripts/run_ai_002_lab.py --mode all
+      - name: Run CLI lab smoke tests
+        run: |
+          python3 scripts/run_ai_001_lab.py --demo all
+          python3 scripts/run_ai_002_lab.py --mode all
+          python3 scripts/run_ai_003_lab.py --mode all
 
       - name: Run experiments
         run: |
           python3 domains/01-artificial-intelligence/fundamentals/01-artificial-intelligence-fundamentals/experiments/compare_search_algorithms.py
           python3 domains/01-artificial-intelligence/fundamentals/02-symbolic-ai/experiments/compare_chaining_strategies.py
+          python3 domains/01-artificial-intelligence/fundamentals/03-knowledge-representation/experiments/compare_representation_queries.py

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "divyesh-ai-multiverse"
-version = "0.2.0"
-description = "Open-source long-term technology research and engineering repository covering 20 foundational and frontier domains (AI-001 and AI-002 implemented)."
+version = "0.3.0"
+description = "Open-source long-term technology research and engineering repository covering 20 foundational and frontier domains (AI-001, AI-002, and AI-003 implemented)."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.11"
@@ -15,10 +15,11 @@ authors = [
 keywords = [
   "artificial-intelligence",
   "symbolic-ai",
-  "propositional-logic",
+  "knowledge-representation",
+  "ontologies",
+  "knowledge-graphs",
   "computer-science",
-  "education",
-  "research-repository"
+  "education"
 ]
 classifiers = [
   "Development Status :: 3 - Alpha",

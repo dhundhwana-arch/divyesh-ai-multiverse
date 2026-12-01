@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Single-command isolated test runner for DIVYESH AI MULTIVERSE (stdlib unittest).
-
-Runs repository integrity tests and each topic's test suite in isolated Python
-subprocesses with topic-scoped working directories and PYTHONPATH ordering so
-sibling topics with local `code/`, `projects/`, and `tests/` packages never collide.
-"""
+"""Single-command isolated test runner for DIVYESH AI MULTIVERSE (stdlib unittest)."""
 
 from __future__ import annotations
 
@@ -26,6 +21,11 @@ SUITES: list[tuple[str, Path, Path]] = [
         "AI-002: Symbolic AI",
         REPO_ROOT / "domains/01-artificial-intelligence/fundamentals/02-symbolic-ai/tests",
         REPO_ROOT / "domains/01-artificial-intelligence/fundamentals/02-symbolic-ai",
+    ),
+    (
+        "AI-003: Knowledge Representation",
+        REPO_ROOT / "domains/01-artificial-intelligence/fundamentals/03-knowledge-representation/tests",
+        REPO_ROOT / "domains/01-artificial-intelligence/fundamentals/03-knowledge-representation",
     ),
 ]
 
