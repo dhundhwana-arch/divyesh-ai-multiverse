@@ -1,0 +1,6 @@
+# AI-001: Artificial Intelligence Fundamentals
+# Core runtime uses Python 3.11+ standard library only (zero external runtime dependencies).
+# This keeps the project lightweight, deterministic, offline-capable, and Android Termux compatible.
+#
+# Optional development / test runner (standard library unittest works without installing pytest):
+# pytest>=8.0.0

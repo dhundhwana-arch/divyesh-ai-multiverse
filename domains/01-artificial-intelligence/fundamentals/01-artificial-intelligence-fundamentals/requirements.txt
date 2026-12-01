@@ -1,0 +1,4 @@
+# Topic AI-001: Artificial Intelligence Fundamentals
+# Zero external runtime dependencies — uses Python 3.11+ standard library only.
+# Optional test runner (unittest works without installing anything):
+# pytest>=8.0.0

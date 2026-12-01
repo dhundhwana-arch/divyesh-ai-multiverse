@@ -1,0 +1,171 @@
+{
+  "rule_based_system": {
+    "temperature_c": 34.5,
+    "soil_moisture_pct": 22.0,
+    "humidity_pct": 48.0
+  },
+  "intelligent_agent": {
+    "rows": 3,
+    "cols": 3,
+    "start": [
+      0,
+      0
+    ],
+    "dirty_cells": [
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "obstacles": [
+      [
+        1,
+        1
+      ]
+    ],
+    "max_steps": 20
+  },
+  "search": {
+    "start": "Hub",
+    "goal": "Goal",
+    "graph": {
+      "Hub": [
+        [
+          "North",
+          2.0
+        ],
+        [
+          "East",
+          5.0
+        ]
+      ],
+      "North": [
+        [
+          "Midtown",
+          6.0
+        ],
+        [
+          "West",
+          2.0
+        ]
+      ],
+      "East": [
+        [
+          "Midtown",
+          1.0
+        ]
+      ],
+      "West": [
+        [
+          "Goal",
+          9.0
+        ]
+      ],
+      "Midtown": [
+        [
+          "Goal",
+          2.0
+        ]
+      ],
+      "Goal": []
+    },
+    "heuristics": {
+      "Hub": 6.0,
+      "North": 5.0,
+      "East": 3.0,
+      "West": 7.0,
+      "Midtown": 2.0,
+      "Goal": 0.0
+    }
+  },
+  "constraint_satisfaction": {
+    "variables": [
+      "Algorithms",
+      "AI_Fundamentals",
+      "Databases",
+      "Networks"
+    ],
+    "slots": [
+      "Mon_AM",
+      "Mon_PM",
+      "Tue_AM"
+    ],
+    "conflicts": [
+      [
+        "Algorithms",
+        "AI_Fundamentals"
+      ],
+      [
+        "Algorithms",
+        "Databases"
+      ],
+      [
+        "AI_Fundamentals",
+        "Networks"
+      ],
+      [
+        "Databases",
+        "Networks"
+      ]
+    ]
+  },
+  "decision_under_uncertainty": {
+    "priors": {
+      "heavy_rain": 0.3,
+      "clear_weather": 0.7
+    },
+    "likelihoods": {
+      "heavy_rain": 0.85,
+      "clear_weather": 0.15
+    },
+    "options": [
+      {
+        "action": "cover_crops",
+        "utilities": {
+          "heavy_rain": 80.0,
+          "clear_weather": 65.0
+        }
+      },
+      {
+        "action": "leave_uncovered",
+        "utilities": {
+          "heavy_rain": -40.0,
+          "clear_weather": 100.0
+        }
+      },
+      {
+        "action": "early_harvest",
+        "utilities": {
+          "heavy_rain": 55.0,
+          "clear_weather": 75.0
+        }
+      }
+    ]
+  },
+  "evaluation_framework": {
+    "y_true": [
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    "y_pred": [
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0
+    ]
+  }
+}

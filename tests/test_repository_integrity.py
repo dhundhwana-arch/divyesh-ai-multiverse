@@ -1,0 +1,86 @@
+"""Verify that core repository files, roadmap domains, and AI-001/AI-002 structures exist."""
+
+from __future__ import annotations
+
+import unittest
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+AI_001_ROOT = (
+    REPO_ROOT
+    / "domains"
+    / "01-artificial-intelligence"
+    / "fundamentals"
+    / "01-artificial-intelligence-fundamentals"
+)
+AI_002_ROOT = (
+    REPO_ROOT
+    / "domains"
+    / "01-artificial-intelligence"
+    / "fundamentals"
+    / "02-symbolic-ai"
+)
+
+
+class TestRepositoryIntegrity(unittest.TestCase):
+    """Structural sanity checks for DIVYESH AI MULTIVERSE."""
+
+    def test_required_root_files_exist(self) -> None:
+        required = [
+            "README.md",
+            "ROADMAP.md",
+            "CONTRIBUTING.md",
+            "LICENSE",
+            ".gitignore",
+            ".editorconfig",
+            "pyproject.toml",
+            "requirements/ai-fundamentals.txt",
+            "requirements/symbolic-ai.txt",
+            "scripts/run_all_tests.py",
+            "scripts/run_ai_001_lab.py",
+            "scripts/run_ai_002_lab.py",
+        ]
+        for rel in required:
+            with self.subTest(file=rel):
+                path = REPO_ROOT / rel
+                self.assertTrue(path.is_file(), f"Missing required file: {rel}")
+                self.assertGreater(path.stat().st_size, 0, f"File is empty: {rel}")
+
+    def test_roadmap_preserves_all_20_domains(self) -> None:
+        roadmap = (REPO_ROOT / "ROADMAP.md").read_text(encoding="utf-8")
+        expected_domains = [
+            "Artificial Intelligence & AI Agents",
+            "Quantum Computing & Quantum Security",
+            "Cybersecurity & Digital Trust",
+            "Advanced Machine Learning & Deep Science",
+            "Systems Engineering & Cloud Infrastructure",
+            "Semiconductor & Computer Architecture",
+            "Spatial Computing, AR/VR & Robotics",
+            "Climate Tech & Energy-Efficient Computing",
+            "Mathematics, Statistics & Theoretical Computer Science",
+            "Next-Generation Software Engineering",
+            "Data Engineering & Future Databases",
+            "Emerging & Experimental Technologies",
+            "Blockchain & Decentralized Systems",
+            "Internet of Things & Edge Intelligence",
+            "Web Technologies & Internet Architecture",
+            "Operating Systems & Programming Languages",
+            "Advanced Simulation & Digital Twins",
+            "Bioinformatics & Computational Science",
+            "Human-Computer Interaction & UX Engineering",
+            "Technology Research & Innovation",
+        ]
+        for domain in expected_domains:
+            with self.subTest(domain=domain):
+                self.assertIn(domain, roadmap)
+
+    def test_ai_001_and_ai_002_structures_exist(self) -> None:
+        subdirs = ["theory", "code", "projects", "experiments", "tests", "resources"]
+        for topic_name, topic_root in (("AI-001", AI_001_ROOT), ("AI-002", AI_002_ROOT)):
+            for sub in subdirs:
+                with self.subTest(topic=topic_name, subdir=sub):
+                    self.assertTrue((topic_root / sub).is_dir())
+
+
+if __name__ == "__main__":
+    unittest.main()

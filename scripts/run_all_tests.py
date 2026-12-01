@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Single-command isolated test runner for DIVYESH AI MULTIVERSE (stdlib unittest).
+
+Runs repository integrity tests and each topic's test suite in isolated Python
+subprocesses with topic-scoped working directories and PYTHONPATH ordering so
+sibling topics with local `code/`, `projects/`, and `tests/` packages never collide.
+"""
+
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+SUITES: list[tuple[str, Path, Path]] = [
+    ("Repository Integrity", REPO_ROOT / "tests", REPO_ROOT),
+    (
+        "AI-001: Artificial Intelligence Fundamentals",
+        REPO_ROOT / "domains/01-artificial-intelligence/fundamentals/01-artificial-intelligence-fundamentals/tests",
+        REPO_ROOT / "domains/01-artificial-intelligence/fundamentals/01-artificial-intelligence-fundamentals",
+    ),
+    (
+        "AI-002: Symbolic AI",
+        REPO_ROOT / "domains/01-artificial-intelligence/fundamentals/02-symbolic-ai/tests",
+        REPO_ROOT / "domains/01-artificial-intelligence/fundamentals/02-symbolic-ai",
+    ),
+]
+
+
+def main() -> int:
+    overall_ok = True
+    for label, test_dir, topic_root in SUITES:
+        print(f"\n=== Running Suite: {label} ===", flush=True)
+        env = os.environ.copy()
+        pythonpath_entries = [str(topic_root)]
+        if topic_root != REPO_ROOT:
+            pythonpath_entries.append(str(REPO_ROOT))
+        env["PYTHONPATH"] = os.pathsep.join(pythonpath_entries)
+
+        cmd = [
+            sys.executable,
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            str(test_dir),
+            "-t",
+            str(topic_root),
+            "-p",
+            "test_*.py",
+            "-v",
+        ]
+        completed = subprocess.run(cmd, env=env, cwd=str(topic_root), check=False)
+        if completed.returncode != 0:
+            overall_ok = False
+
+    print("\n" + ("ALL SUITES PASSED." if overall_ok else "ONE OR MORE SUITES FAILED."), flush=True)
+    return 0 if overall_ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,4 @@
+# Topic AI-002: Symbolic AI
+# Zero external runtime dependencies — uses Python 3.11+ standard library only.
+# Optional test runner (standard library unittest works without installing pytest):
+# pytest>=8.0.0

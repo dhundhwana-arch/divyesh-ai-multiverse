@@ -1,0 +1,190 @@
+{
+  "scenario_name": "University Computer Science Prerequisite & Advising Expert System",
+  "default_query": {
+    "symbol": "eligible_for_capstone",
+    "value": true
+  },
+  "facts": [
+    {
+      "symbol": "passed_cs101",
+      "value": true,
+      "source": "transcript"
+    },
+    {
+      "symbol": "passed_discrete_math",
+      "value": true,
+      "source": "transcript"
+    },
+    {
+      "symbol": "passed_data_structures",
+      "value": true,
+      "source": "transcript"
+    },
+    {
+      "symbol": "passed_algorithms",
+      "value": true,
+      "source": "transcript"
+    },
+    {
+      "symbol": "gpa_above_3_0",
+      "value": true,
+      "source": "registrar"
+    },
+    {
+      "symbol": "completed_ethics_workshop",
+      "value": true,
+      "source": "registrar"
+    },
+    {
+      "symbol": "academic_probation",
+      "value": false,
+      "source": "registrar"
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "R1_foundations_complete",
+      "premises": [
+        [
+          "passed_cs101",
+          true
+        ],
+        [
+          "passed_discrete_math",
+          true
+        ]
+      ],
+      "conclusion": [
+        "cs_foundations_complete",
+        true
+      ],
+      "priority": 100,
+      "explanation": "Completing CS101 and Discrete Math satisfies core CS foundations."
+    },
+    {
+      "rule_id": "R2_good_standing",
+      "premises": [
+        [
+          "gpa_above_3_0",
+          true
+        ],
+        [
+          "academic_probation",
+          false
+        ]
+      ],
+      "conclusion": [
+        "good_academic_standing",
+        true
+      ],
+      "priority": 95,
+      "explanation": "GPA above 3.0 without academic probation confers good standing."
+    },
+    {
+      "rule_id": "R3_ai_lab_eligible",
+      "premises": [
+        [
+          "cs_foundations_complete",
+          true
+        ],
+        [
+          "passed_data_structures",
+          true
+        ]
+      ],
+      "conclusion": [
+        "eligible_for_ai_lab",
+        true
+      ],
+      "priority": 90,
+      "explanation": "CS foundations plus Data Structures unlock the AI Laboratory."
+    },
+    {
+      "rule_id": "R4_systems_track_ready",
+      "premises": [
+        [
+          "passed_data_structures",
+          true
+        ],
+        [
+          "passed_algorithms",
+          true
+        ]
+      ],
+      "conclusion": [
+        "ready_for_advanced_core",
+        true
+      ],
+      "priority": 85,
+      "explanation": "Data Structures and Algorithms satisfy advanced core readiness."
+    },
+    {
+      "rule_id": "R5_capstone_eligible",
+      "premises": [
+        [
+          "eligible_for_ai_lab",
+          true
+        ],
+        [
+          "ready_for_advanced_core",
+          true
+        ],
+        [
+          "good_academic_standing",
+          true
+        ],
+        [
+          "completed_ethics_workshop",
+          true
+        ]
+      ],
+      "conclusion": [
+        "eligible_for_capstone",
+        true
+      ],
+      "priority": 80,
+      "explanation": "AI lab eligibility, advanced core readiness, good standing, and ethics workshop unlock the Capstone."
+    },
+    {
+      "rule_id": "R6_honors_research_eligible",
+      "premises": [
+        [
+          "eligible_for_capstone",
+          true
+        ],
+        [
+          "published_preprint",
+          true
+        ]
+      ],
+      "conclusion": [
+        "eligible_for_honors_research",
+        true
+      ],
+      "priority": 70,
+      "explanation": "Capstone eligibility plus a research preprint unlocks Honors Research."
+    }
+  ],
+  "evaluation_queries": [
+    {
+      "symbol": "cs_foundations_complete",
+      "value": true,
+      "expected": true
+    },
+    {
+      "symbol": "eligible_for_ai_lab",
+      "value": true,
+      "expected": true
+    },
+    {
+      "symbol": "eligible_for_capstone",
+      "value": true,
+      "expected": true
+    },
+    {
+      "symbol": "eligible_for_honors_research",
+      "value": true,
+      "expected": false
+    }
+  ]
+}
