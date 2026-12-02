@@ -32,6 +32,21 @@ SUITES: list[tuple[str, Path, Path]] = [
         REPO_ROOT / "domains/01-artificial-intelligence/fundamentals/04-expert-systems/tests",
         REPO_ROOT / "domains/01-artificial-intelligence/fundamentals/04-expert-systems",
     ),
+    (
+        "AI-005: Search Algorithms",
+        REPO_ROOT / "domains/01-artificial-intelligence/fundamentals/05-search-algorithms/tests",
+        REPO_ROOT / "domains/01-artificial-intelligence/fundamentals/05-search-algorithms",
+    ),
+    (
+        "AI-006: Adversarial Search & Game-Playing Agents",
+        REPO_ROOT / "domains/01-artificial-intelligence/fundamentals/06-adversarial-search-game-playing-agents/tests",
+        REPO_ROOT / "domains/01-artificial-intelligence/fundamentals/06-adversarial-search-game-playing-agents",
+    ),
+    (
+        "AI-007: Constraint Satisfaction Problems (CSPs)",
+        REPO_ROOT / "domains/01-artificial-intelligence/fundamentals/07-constraint-satisfaction-problems/tests",
+        REPO_ROOT / "domains/01-artificial-intelligence/fundamentals/07-constraint-satisfaction-problems",
+    ),
 ]
 
 

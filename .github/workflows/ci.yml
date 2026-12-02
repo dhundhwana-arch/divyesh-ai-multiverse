@@ -1,4 +1,4 @@
-name: CI — AI-001 through AI-004 Verification
+name: CI — AI-001 through AI-007 Verification
 
 on:
   push:
@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Run full isolated test suite (Integrity + AI-001..AI-004)
+      - name: Run full isolated test suite (Integrity + AI-001..AI-007)
         run: python3 scripts/run_all_tests.py
 
       - name: Run CLI lab smoke tests
@@ -31,6 +31,9 @@ jobs:
           python3 scripts/run_ai_002_lab.py --mode all
           python3 scripts/run_ai_003_lab.py --mode all
           python3 scripts/run_ai_004_lab.py --mode all
+          python3 scripts/run_ai_005_lab.py --mode all
+          python3 scripts/run_ai_006_lab.py --mode all
+          python3 scripts/run_ai_007_lab.py --mode all
 
       - name: Run experiments
         run: |
@@ -38,3 +41,6 @@ jobs:
           python3 domains/01-artificial-intelligence/fundamentals/02-symbolic-ai/experiments/compare_chaining_strategies.py
           python3 domains/01-artificial-intelligence/fundamentals/03-knowledge-representation/experiments/compare_representation_queries.py
           python3 domains/01-artificial-intelligence/fundamentals/04-expert-systems/experiments/compare_conflict_resolution.py
+          python3 domains/01-artificial-intelligence/fundamentals/05-search-algorithms/experiments/compare_advanced_search.py
+          python3 domains/01-artificial-intelligence/fundamentals/06-adversarial-search-game-playing-agents/experiments/compare_adversarial_search.py
+          python3 domains/01-artificial-intelligence/fundamentals/07-constraint-satisfaction-problems/experiments/compare_csp_solvers.py

@@ -1,0 +1,2 @@
+# AI-007: Constraint Satisfaction Problems (CSPs)
+# Zero external runtime dependencies — uses Python 3.11+ standard library only.

@@ -1,0 +1,28 @@
+{
+  "positions": [
+    {
+      "name": "empty_opening",
+      "board": "... ... ...",
+      "turn": "X",
+      "description": "Empty 3x3 opening (game-theoretic draw = 0.0 under optimal play)."
+    },
+    {
+      "name": "forced_block",
+      "board": "OO. .X. ...",
+      "turn": "X",
+      "description": "O threatens square 2; X must block immediately."
+    },
+    {
+      "name": "immediate_win",
+      "board": "XX. OO. ...",
+      "turn": "X",
+      "description": "X has an immediate winning move at square 2 (+1.0)."
+    },
+    {
+      "name": "midgame_tactical",
+      "board": "X.O .X. ...",
+      "turn": "O",
+      "description": "O to move against X's diagonal threat at square 8."
+    }
+  ]
+}

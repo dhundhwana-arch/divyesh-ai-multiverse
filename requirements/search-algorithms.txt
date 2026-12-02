@@ -1,0 +1,2 @@
+# AI-005: Search Algorithms
+# Zero external runtime dependencies — uses Python 3.11+ standard library only.
