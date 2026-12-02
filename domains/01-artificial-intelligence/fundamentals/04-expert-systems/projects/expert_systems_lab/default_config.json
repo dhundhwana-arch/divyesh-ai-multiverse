@@ -1,0 +1,160 @@
+{
+  "name": "Local Python & Network Troubleshooting Expert System (Educational)",
+  "default_goal": "recommended_action",
+  "initial_facts": [
+    {
+      "key": "python_runs",
+      "value": true,
+      "confidence": 1.0,
+      "source": "check"
+    },
+    {
+      "key": "in_repo_root",
+      "value": false,
+      "confidence": 1.0,
+      "source": "check"
+    },
+    {
+      "key": "has_internet",
+      "value": false,
+      "confidence": 0.9,
+      "source": "check"
+    }
+  ],
+  "questions": {
+    "python_runs": "Does 'python3 --version' succeed? (true/false)",
+    "in_repo_root": "Are you currently inside the repository root directory? (true/false)",
+    "has_internet": "Is internet connectivity available? (true/false)",
+    "venv_active": "Is a Python virtual environment active? (true/false)",
+    "disk_free_mb": "How many MB of free disk space are available? (number)"
+  },
+  "sample_consultation_answers": {
+    "python_runs": true,
+    "in_repo_root": false,
+    "has_internet": false,
+    "venv_active": true,
+    "disk_free_mb": 512
+  },
+  "rules": [
+    {
+      "rule_id": "R1_missing_python",
+      "conditions": [
+        {
+          "fact_key": "python_runs",
+          "operator": "==",
+          "expected": false
+        }
+      ],
+      "conclusion_key": "root_cause",
+      "conclusion_value": "python_not_installed",
+      "priority": 100,
+      "rule_confidence": 0.98,
+      "explanation": "If python3 cannot execute, Python must be installed or added to PATH."
+    },
+    {
+      "rule_id": "R2_wrong_working_dir",
+      "conditions": [
+        {
+          "fact_key": "python_runs",
+          "operator": "==",
+          "expected": true
+        },
+        {
+          "fact_key": "in_repo_root",
+          "operator": "==",
+          "expected": false
+        }
+      ],
+      "conclusion_key": "root_cause",
+      "conclusion_value": "wrong_working_directory",
+      "priority": 90,
+      "rule_confidence": 0.95,
+      "explanation": "Relative script paths fail when launched outside the repository root."
+    },
+    {
+      "rule_id": "R3_offline_mode",
+      "conditions": [
+        {
+          "fact_key": "python_runs",
+          "operator": "==",
+          "expected": true
+        },
+        {
+          "fact_key": "in_repo_root",
+          "operator": "==",
+          "expected": true
+        },
+        {
+          "fact_key": "has_internet",
+          "operator": "==",
+          "expected": false
+        }
+      ],
+      "conclusion_key": "root_cause",
+      "conclusion_value": "offline_environment",
+      "priority": 80,
+      "rule_confidence": 0.9,
+      "explanation": "Running offline requires stdlib-only scripts without remote package downloads."
+    },
+    {
+      "rule_id": "R4_low_disk",
+      "conditions": [
+        {
+          "fact_key": "disk_free_mb",
+          "operator": "<",
+          "expected": 100
+        }
+      ],
+      "conclusion_key": "storage_status",
+      "conclusion_value": "critically_low",
+      "priority": 95,
+      "rule_confidence": 0.95,
+      "explanation": "Under 100 MB free disk space can cause unzip or Git operations to fail."
+    },
+    {
+      "rule_id": "R5_action_install_python",
+      "conditions": [
+        {
+          "fact_key": "root_cause",
+          "operator": "==",
+          "expected": "python_not_installed"
+        }
+      ],
+      "conclusion_key": "recommended_action",
+      "conclusion_value": "install_python_3_11_plus",
+      "priority": 85,
+      "rule_confidence": 0.98,
+      "explanation": "Install Python 3.11+ before running repository scripts."
+    },
+    {
+      "rule_id": "R6_action_cd_repo",
+      "conditions": [
+        {
+          "fact_key": "root_cause",
+          "operator": "==",
+          "expected": "wrong_working_directory"
+        }
+      ],
+      "conclusion_key": "recommended_action",
+      "conclusion_value": "cd_to_repo_root_and_rerun",
+      "priority": 85,
+      "rule_confidence": 0.95,
+      "explanation": "Navigate to the repository root directory before invoking scripts/run_all_tests.py."
+    },
+    {
+      "rule_id": "R7_action_run_offline_stdlib",
+      "conditions": [
+        {
+          "fact_key": "root_cause",
+          "operator": "==",
+          "expected": "offline_environment"
+        }
+      ],
+      "conclusion_key": "recommended_action",
+      "conclusion_value": "run_stdlib_suite_offline",
+      "priority": 80,
+      "rule_confidence": 0.92,
+      "explanation": "Use stdlib unittest runner directly without pip install."
+    }
+  ]
+}

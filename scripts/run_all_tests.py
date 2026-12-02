@@ -27,6 +27,11 @@ SUITES: list[tuple[str, Path, Path]] = [
         REPO_ROOT / "domains/01-artificial-intelligence/fundamentals/03-knowledge-representation/tests",
         REPO_ROOT / "domains/01-artificial-intelligence/fundamentals/03-knowledge-representation",
     ),
+    (
+        "AI-004: Expert Systems",
+        REPO_ROOT / "domains/01-artificial-intelligence/fundamentals/04-expert-systems/tests",
+        REPO_ROOT / "domains/01-artificial-intelligence/fundamentals/04-expert-systems",
+    ),
 ]
 
 

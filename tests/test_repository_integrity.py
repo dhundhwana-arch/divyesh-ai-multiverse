@@ -1,4 +1,4 @@
-"""Verify that core repository files, roadmap domains, and AI-001..AI-003 structures exist."""
+"""Verify that core repository files, roadmap domains, and AI-001..AI-004 structures exist."""
 
 from __future__ import annotations
 
@@ -24,10 +24,12 @@ class TestRepositoryIntegrity(unittest.TestCase):
             "requirements/ai-fundamentals.txt",
             "requirements/symbolic-ai.txt",
             "requirements/knowledge-representation.txt",
+            "requirements/expert-systems.txt",
             "scripts/run_all_tests.py",
             "scripts/run_ai_001_lab.py",
             "scripts/run_ai_002_lab.py",
             "scripts/run_ai_003_lab.py",
+            "scripts/run_ai_004_lab.py",
         ]
         for rel in required:
             with self.subTest(file=rel):
@@ -69,6 +71,7 @@ class TestRepositoryIntegrity(unittest.TestCase):
             ("AI-001", FUNDAMENTALS / "01-artificial-intelligence-fundamentals"),
             ("AI-002", FUNDAMENTALS / "02-symbolic-ai"),
             ("AI-003", FUNDAMENTALS / "03-knowledge-representation"),
+            ("AI-004", FUNDAMENTALS / "04-expert-systems"),
         )
         for topic_name, topic_root in topics:
             for sub in subdirs:

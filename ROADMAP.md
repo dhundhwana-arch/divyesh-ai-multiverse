@@ -14,7 +14,7 @@ This roadmap tracks the 20 long-term technology domains of **DIVYESH AI MULTIVER
 
 | # | Domain | Status | Notes |
 |---:|---|---|---|
-| 1 | Artificial Intelligence & AI Agents | In Progress (`AI-001`, `AI-002`, `AI-003` complete) | `domains/01-artificial-intelligence/` |
+| 1 | Artificial Intelligence & AI Agents | In Progress (`AI-001`–`AI-004` complete) | `domains/01-artificial-intelligence/` |
 | 2 | Quantum Computing & Quantum Security | Planned | Not started |
 | 3 | Cybersecurity & Digital Trust | Planned | Not started |
 | 4 | Advanced Machine Learning & Deep Science | Planned | Not started |
@@ -42,6 +42,7 @@ This roadmap tracks the 20 long-term technology domains of **DIVYESH AI MULTIVER
 - [x] **AI-001: Artificial Intelligence Fundamentals** — `IMPLEMENTED & TESTED` (`domains/01-artificial-intelligence/fundamentals/01-artificial-intelligence-fundamentals/`)
 - [x] **AI-002: Symbolic AI** — `IMPLEMENTED & TESTED` (`domains/01-artificial-intelligence/fundamentals/02-symbolic-ai/`)
 - [x] **AI-003: Knowledge Representation** — `IMPLEMENTED & TESTED` (`domains/01-artificial-intelligence/fundamentals/03-knowledge-representation/`)
-- [ ] **AI-004:** *(Not yet named in the supplied roadmap; pending master topic list confirmation)* — `PLANNED`
+- [x] **AI-004: Expert Systems** — `IMPLEMENTED & TESTED` (`domains/01-artificial-intelligence/fundamentals/04-expert-systems/`)
+- [ ] **AI-005:** *(Not yet named in the supplied roadmap; pending master topic list confirmation)* — `PLANNED`
 
 > **Policy:** No domain or topic may be marked `[x]` until its theory documentation, executable Python implementation, practical project, verified references, and passing test suite are all present and executed.
